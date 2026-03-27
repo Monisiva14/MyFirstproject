@@ -1,0 +1,714 @@
+/* ========================================
+   SHOPPING MART - CONSOLIDATED STYLES
+   ======================================== */
+
+/* CSS Reset & Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+}
+
+/* ========================================
+   MAIN CONTAINER
+   ======================================== */
+#container {
+  max-width: 1200px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/* ========================================
+   HEADER SECTION
+   ======================================== */
+header {
+  height: 200px;
+  width: 1150px;
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  margin: 10px 25px;
+  border-radius: 20px;
+  font-size: 30px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 500;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+header h1 {
+  font-size: 2.5rem;
+  color: #ffffff;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+  letter-spacing: 2px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ========================================
+   NAVIGATION BAR
+   ======================================== */
+.navbar {
+  height: 60px;
+  width: 1150px;
+  margin: 0 25px 10px;
+  background: linear-gradient(90deg, #2a5298 0%, #1e3c72 100%);
+  border-radius: 50px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  overflow: visible;
+  position: relative;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.navbar a {
+  color: #ffffff;
+  text-decoration: none;
+  padding: 14px 16px;
+  font-size: 20px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.navbar a::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 3px;
+  background: #ffd700;
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.navbar a:hover::before {
+  width: 80%;
+}
+
+.navbar a:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+  opacity: 1;
+}
+
+.navbar a:active {
+  transform: translateY(0);
+  opacity: 0.8;
+}
+
+/* ========================================
+   DROPDOWN MENU
+   ======================================== */
+.dropdown {
+  float: left;
+  overflow: visible;
+  position: relative;
+}
+
+.dropdown .dropbtn {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  padding: 14px 16px;
+  font-size: 20px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 8px;
+}
+
+.dropdown .dropbtn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #ffffff;
+  min-width: 200px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  overflow: hidden;
+  z-index: 1000;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dropdown-content a {
+  color: #333333;
+  padding: 12px 20px;
+  display: block;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  border-left: 3px solid transparent;
+}
+
+.dropdown-content a:hover {
+  background-color: #f8f9fa;
+  border-left-color: #2a5298;
+  padding-left: 25px;
+}
+
+.dropdown-content a:active {
+  background-color: #e9ecef;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* ========================================
+   MAIN CONTENT AREA
+   ======================================== */
+.main {
+  height: auto;
+  min-height: 600px;
+  width: 1150px;
+  margin: 0 25px 10px;
+  background: linear-gradient(180deg, #f8f9fa 0%, #e9ecef 100%);
+  border-radius: 20px;
+  font-family: Arial, Helvetica, sans-serif;
+  overflow: visible;
+  z-index: 1;
+  padding: 30px;
+}
+
+.myRow {
+  height: auto;
+  min-height: 500px;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-content: flex-start;
+  flex-wrap: wrap;
+  padding: 10px;
+  gap: 10px;
+}
+
+.myRow h2 {
+  font-size: 24px;
+  color: #2a5298;
+  margin-bottom: 20px;
+  font-weight: 600;
+  border-bottom: 3px solid #ffd700;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+/* ========================================
+   PRODUCT CARDS
+   ======================================== */
+.myRow > div {
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  margin: 10px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 300px !important;
+  height: 300px !important;
+  border: 2px solid #2a5298;
+}
+
+.myRow > div:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+.myRow > div h2 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 10px 0;
+  text-align: center;
+  border: none;
+  padding: 0;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.myRow > div img {
+  width: 180px !important;
+  height: 180px !important;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.myRow > div hr {
+  width: 100%;
+  margin: 5px 0;
+  border: none;
+  border-top: 1px solid #ddd;
+}
+
+.myRow > div span {
+  color: #dc3545;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 10px 0;
+  display: inline-block;
+}
+
+.myRow > div button {
+  border-radius: 20px !important;
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  margin: 10px 0;
+  transition: all 0.3s ease;
+}
+
+.myRow > div button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(40, 167, 69, 0.4);
+}
+
+.myRow > div hr {
+  width: 100%;
+  margin: 5px 0;
+  border: none;
+  border-top: 1px solid #ddd;
+}
+
+/* Price and button row */
+.myRow > div .price-btn-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.myRow > div .price-btn-row span {
+  margin: 0;
+}
+
+.myRow > div .price-btn-row button {
+  margin: 0;
+}
+
+/* ========================================
+   SHOPPING CART CONTAINER
+   ======================================== */
+#flexOutput {
+  padding: 0;
+}
+
+#flexContainer {
+  height: 230px;
+  overflow-y: auto;
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  width: 340px;
+  padding: 0;
+  box-sizing: border-box;
+  z-index: 999;
+}
+
+#flexContainer h2 {
+  align-self: flex-start;
+  color: #dc3545;
+  margin: 0;
+  padding: 10px 15px;
+  width: 100%;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+#flexContainer > div:not(#buttons) {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  height: auto;
+  min-height: 100px;
+  padding: 15px;
+  box-sizing: border-box;
+  margin: 10px 0;
+  color: #ffffff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+#flexContainer label {
+  font-weight: 600;
+  display: inline-block;
+  width: 90px;
+}
+
+#flexContainer span {
+  display: inline-block;
+}
+
+#flexContainer input[type="number"] {
+  width: 60px;
+  text-align: center;
+  border-radius: 4px;
+  border: 1px solid #ced4da;
+  padding: 4px;
+}
+
+#flexContainer hr {
+  margin: 8px 0;
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+#flexContainer button {
+  float: right;
+  margin: 5px;
+  background: #ffffff;
+  color: #667eea;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+#flexContainer button:hover {
+  background: #ffd700;
+  color: #333;
+  transform: scale(1.05);
+}
+
+#flexContainer #buttons {
+  padding: 10px;
+  height: auto;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+#flexContainer #buttons button {
+  float: none;
+  margin: 0 5px;
+}
+
+/* ========================================
+   BILL/CHECKOUT SECTION
+   ======================================== */
+#finalBill {
+  width: 550px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  position: fixed;
+  max-height: 560px;
+  overflow-y: auto;
+  border-radius: 16px;
+  box-sizing: border-box;
+  z-index: 1000;
+  display: none;
+  background: #ffffff;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+#finalBill #bankInfo {
+  width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+  display: none;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-radius: 12px;
+  margin: 0;
+  height: auto;
+  overflow-x: auto;
+  border: 1px solid #ced4da;
+}
+
+#finalBill #billTable {
+  width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+  background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+  border-radius: 12px;
+  margin: 0 auto;
+  height: auto;
+  overflow-y: auto;
+  overflow-x: auto;
+}
+
+#finalBill h2 {
+  margin: 0 auto 15px;
+  padding: 15px;
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 600;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+}
+
+#finalBill #buttons2 {
+  width: 100%;
+  padding: 15px 20px;
+  height: auto;
+  box-sizing: border-box;
+  background: #f8f9fa;
+  border-radius: 0 0 12px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ========================================
+   TABLE STYLES
+   ======================================== */
+.table-product-heading,
+.table-items-heading,
+.table-total-heading {
+  padding: 15px;
+  color: #ffffff;
+  text-align: center;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.table-product-content,
+.table-product-items {
+  padding: 15px;
+  text-align: center;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.table-product-total {
+  padding: 15px;
+  text-align: center;
+  color: #ffd700;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+#billTable table {
+  width: 100%;
+  border: none;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+#billTable th,
+#billTable td {
+  color: #ffffff;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  font-weight: 500;
+  padding: 12px;
+}
+
+#billTable tr:last-child td {
+  border-bottom: none;
+}
+
+/* ========================================
+   BUTTONS
+   ======================================== */
+#buttons2 #backToCart,
+#buttons2 #pay {
+  margin: 0;
+  height: 45px;
+  padding: 0 25px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+#buttons2 #backToCart {
+  background: #6c757d;
+  color: #ffffff;
+}
+
+#buttons2 #backToCart:hover {
+  background: #5a6268;
+  transform: translateX(-3px);
+}
+
+#buttons2 #pay {
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+  color: #ffffff;
+}
+
+#buttons2 #pay:hover {
+  transform: translateX(3px);
+  box-shadow: 0 4px 15px rgba(40, 167, 69, 0.4);
+}
+
+/* ========================================
+   BANK INFO STYLES
+   ======================================== */
+#bankInfo img {
+  width: 30px;
+  margin: 10px auto 10px 15px;
+  display: inline-block;
+}
+
+#bankInfo input[type="text"],
+#bankInfo input[type="password"] {
+  border-radius: 6px;
+  border: 1px solid #ced4da;
+  padding: 10px 15px;
+  width: 100%;
+  margin: 8px 0;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+#bankInfo input[type="text"]:focus,
+#bankInfo input[type="password"]:focus {
+  border-color: #2a5298;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(42, 82, 152, 0.1);
+}
+
+/* ========================================
+   SCROLLBAR STYLING
+   ======================================== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #556080;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+@media (max-width: 768px) {
+  #container {
+    width: 100%;
+    border-radius: 0;
+  }
+
+  header,
+  .navbar,
+  .main {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    border-radius: 0;
+  }
+
+  header h1 {
+    font-size: 1.8rem;
+  }
+
+  .navbar {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .navbar a,
+  .dropdown .dropbtn {
+    padding: 10px 15px;
+    font-size: 14px;
+  }
+
+  #flexContainer {
+    width: 90%;
+    right: 5%;
+  }
+
+  #finalBill {
+    width: 90%;
+    left: 5%;
+  }
+}
+
+/* ========================================
+   UTILITY CLASSES
+   ======================================== */
+.text-center {
+  text-align: center;
+}
+
+.mt-20 {
+  margin-top: 20px;
+}
+
+.mb-20 {
+  margin-bottom: 20px;
+}
